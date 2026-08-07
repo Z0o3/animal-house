@@ -2,46 +2,117 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteContent } from "../src/data/site-content";
 
+const SEO_TITLE = "Veterinaria en Apodaca, Nuevo León | Animal House";
+
+const SEO_DESCRIPTION =
+  "Veterinaria en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteContent.seo.siteUrl),
-  title: siteContent.seo.title,
-  description: siteContent.seo.description,
-  keywords: [
-    "veterinaria",
-    "animales exóticos",
-    "cirugía veterinaria",
-    "rayos X veterinarios",
-    "ultrasonido veterinario",
-    "estética canina y felina",
-  ],
+
+  /*
+   * SEO PRINCIPAL
+   *
+   * La página principal busca posicionarse principalmente para:
+   * - veterinaria en Apodaca
+   * - veterinaria Apodaca
+   *
+   * Las páginas internas podrán usar el template automáticamente:
+   * "Animales exóticos en Apodaca | Animal House"
+   */
+  title: {
+    default: SEO_TITLE,
+    template: "%s | Animal House",
+  },
+
+  description: SEO_DESCRIPTION,
+
+  applicationName: "Veterinaria Animal House",
+
+  category: "Veterinaria",
+
+  creator: "Veterinaria Animal House",
+
+  publisher: "Veterinaria Animal House",
+
+  /*
+   * URL CANÓNICA
+   *
+   * Le indicamos a Google que esta es la versión oficial
+   * de la página principal.
+   */
+  alternates: {
+    canonical: "/",
+  },
+
+  /*
+   * GOOGLE Y OTROS BUSCADORES
+   *
+   * Permitimos indexación y seguimiento de enlaces.
+   */
+  robots: {
+    index: true,
+    follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+
+      /*
+       * Permite a Google utilizar previews amplios
+       * en los resultados cuando corresponda.
+       */
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  /*
+   * OPEN GRAPH
+   *
+   * Controla cómo aparece Animal House al compartir
+   * la página en WhatsApp, Facebook, Messenger, etc.
+   */
   openGraph: {
-    title: siteContent.seo.title,
-    description: siteContent.seo.description,
-    url: siteContent.seo.siteUrl,
     type: "website",
+
     locale: "es_MX",
-    siteName: siteContent.name,
+
+    url: "/",
+
+    siteName: "Veterinaria Animal House",
+
+    title: SEO_TITLE,
+
+    description: SEO_DESCRIPTION,
+
     images: [
       {
         url: siteContent.assets.hero,
         width: 960,
         height: 1280,
-        alt: "Médico veterinario de Animal House con iguanas",
+        alt: "Veterinaria Animal House en Apodaca, Nuevo León",
       },
     ],
   },
+
+  /*
+   * TWITTER / X
+   */
   twitter: {
     card: "summary_large_image",
-    title: siteContent.seo.title,
-    description: siteContent.seo.description,
+
+    title: SEO_TITLE,
+
+    description: SEO_DESCRIPTION,
+
     images: [siteContent.assets.hero],
   },
-  alternates: {
-    canonical: siteContent.seo.siteUrl,
-  },
-  other: {
-    "codex-preview": "development",
-  },
+
+  /*
+   * FAVICON
+   */
   icons: {
     icon: [
       {
@@ -49,7 +120,9 @@ export const metadata: Metadata = {
         type: "image/jpeg",
       },
     ],
+
     shortcut: "/images/logo-animal-house.jpg",
+
     apple: "/images/logo-animal-house.jpg",
   },
 };
