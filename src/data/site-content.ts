@@ -318,13 +318,13 @@ export const siteContent = {
     hero: "/images/hero-veterinario-iguanas.jpg",
   },
   seo: {
-    title: "Veterinaria Animal House en Apodaca | Mascotas y animales exóticos",
-    description:
-      "Consulta, cirugía, laboratorio, rayos X, ultrasonido y atención para perros, gatos y animales exóticos en Veterinaria Animal House, Ciudad Apodaca.",
-    siteUrl:
-      process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://pagina-veterinaria-daniel.andrich1001.chatgpt.site",
-  },
+  title: "Veterinaria en Apodaca, Nuevo León | Animal House",
+
+  description:
+    "Veterinaria en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.",
+
+  siteUrl: "https://animalhousevet.org",
+},
   pending: [
     "Logotipo real",
     "Integrantes del equipo",
