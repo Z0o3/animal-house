@@ -332,9 +332,43 @@ function WhatsAppButton({
   );
 }
 
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VeterinaryCare",
+  "@id": `${siteContent.seo.siteUrl}#veterinaria`,
+  name: siteContent.name,
+  description: siteContent.description,
+  url: siteContent.seo.siteUrl,
+  telephone: siteContent.whatsapp.display,
+  image: new URL(siteContent.assets.hero, siteContent.seo.siteUrl).toString(),
+  address: siteContent.location.address
+    ? {
+        "@type": "PostalAddress",
+        streetAddress: siteContent.location.address,
+        addressLocality: siteContent.location.city,
+        addressCountry: "MX",
+      }
+    : undefined,
+  hasMap: siteContent.location.googleMapsUrl || undefined,
+  areaServed: {
+    "@type": "City",
+    name: "Apodaca",
+  },
+  sameAs: [
+    siteContent.social.facebookUrl,
+    siteContent.social.tiktokUrl,
+  ].filter(Boolean),
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <a className="skip-link" href="#contenido">
         Ir al contenido
       </a>
@@ -385,10 +419,10 @@ export default function Home() {
                 {siteContent.eyebrow}
               </div>
               <h1>
-                Cuidado veterinario para <span>todo tipo de mascotas</span>
+                Veterinaria en Apodaca para <span>perros, gatos y animales exóticos</span>
               </h1>
               <p className="hero-lead hero-description">
-                {siteContent.hero.subtitle} {siteContent.hero.supportingText}
+                Atención veterinaria en Apodaca, Nuevo León. {siteContent.hero.subtitle} {siteContent.hero.supportingText}
               </p>
               <div className="hero-actions">
                 <WhatsAppButton />
@@ -404,12 +438,12 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-visual" aria-label="Atención para diferentes tipos de mascotas">
+            <div className="hero-visual" aria-label="Atención veterinaria para diferentes tipos de mascotas en Apodaca">
               <div className="visual-card">
                 <Image
                   className="hero-image"
                   src={siteContent.assets.hero}
-                  alt="Médico veterinario de Animal House con iguanas"
+                  alt="Médico veterinario de Animal House en Apodaca con iguanas"
                   fill
                   sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1100px) 42vw, 520px"
                   priority
@@ -444,7 +478,7 @@ export default function Home() {
             <div className="section-heading gallery-heading">
               <div>
                 <p className="section-kicker">Conoce Animal House</p>
-                <h2>Nuestra clínica y nuestros pacientes</h2>
+                <h2>Nuestra clínica veterinaria y nuestros pacientes</h2>
               </div>
               <p>Recorre algunos de nuestros espacios, equipo de diagnóstico y momentos de atención en la clínica.</p>
             </div>
@@ -457,9 +491,9 @@ export default function Home() {
             <div className="section-heading split-heading">
               <div>
                 <p className="section-kicker">Servicios principales</p>
-                <h2>Atención completa, en cada etapa</h2>
+                <h2>Servicios veterinarios en Apodaca para cada etapa</h2>
               </div>
-              <p>Unimos experiencia, seguimiento cercano y herramientas de diagnóstico para cuidar a tu mascota.</p>
+              <p>Consulta, cirugía, diagnóstico y atención preventiva con seguimiento cercano para mascotas en Apodaca.</p>
             </div>
 
             <div className="featured-services">
@@ -506,8 +540,8 @@ export default function Home() {
           <div className="container pets-layout">
             <div className="section-heading compact-heading">
               <p className="section-kicker">Una clínica para todos</p>
-              <h2>Más que perros y gatos</h2>
-              <p>La atención a animales exóticos es parte de lo que hace diferente a Animal House. Consulta disponibilidad antes de acudir con tu mascota.</p>
+              <h2>Atención veterinaria para animales exóticos en Apodaca</h2>
+              <p>Además de perros y gatos, en Animal House atendemos aves, conejos, roedores, reptiles, tortugas, serpientes y otras especies. Consulta disponibilidad antes de acudir.</p>
               <WhatsAppButton label="Consultar disponibilidad" />
             </div>
             <div className="pet-grid" aria-label="Especies que atiende Animal House">
@@ -525,8 +559,8 @@ export default function Home() {
           <div className="container diagnostics-shell">
             <div className="diagnostics-copy">
               <p className="section-kicker light-kicker">Capacidad clínica</p>
-              <h2>Herramientas que apoyan una mejor valoración</h2>
-              <p>Contamos con estudios de imagen y laboratorio para complementar la revisión veterinaria, además de espacios para hospitalización, estética y farmacia.</p>
+              <h2>Rayos X, ultrasonido y laboratorio veterinario en Apodaca</h2>
+              <p>Contamos con estudios de imagen y laboratorio para complementar la valoración veterinaria, además de espacios para hospitalización, estética y farmacia.</p>
               <div className="facility-tags" aria-label="Instalaciones y áreas disponibles">
                 {siteContent.facilities.map((item) => (
                   <span key={item}><Icon name="check" size={15} />{item}</span>
@@ -560,7 +594,7 @@ export default function Home() {
         <section className="section reasons-section">
           <div className="container reasons-layout">
             <div className="reasons-copy">
-              <p className="section-kicker">¿Por qué Animal House?</p>
+              <p className="section-kicker">¿Por qué Animal House en Apodaca?</p>
               <h2>Cercanía que se nota en cada visita</h2>
               <p>Un espacio pensado para acompañarte con claridad, atención profesional y seguimiento durante el cuidado de tu mascota.</p>
               <div className="reasons-list">
@@ -586,7 +620,7 @@ export default function Home() {
           <div className="container emergency-inner">
             <div className="emergency-icon"><Icon name="medical" size={30} /></div>
             <div className="emergency-copy">
-              <p>Urgencias veterinarias</p>
+              <p>Urgencias veterinarias en Apodaca</p>
               <h2 id="urgencias-title">{siteContent.emergency.title}</h2>
               <span>{siteContent.emergency.text}</span>
             </div>
@@ -632,7 +666,7 @@ export default function Home() {
           <div className="container faq-layout">
             <div className="section-heading compact-heading">
               <p className="section-kicker">Preguntas frecuentes</p>
-              <h2>Resolvemos tus dudas antes de visitarnos</h2>
+              <h2>Resolvemos tus dudas antes de visitar Animal House</h2>
               <p>Si no encuentras aquí lo que necesitas, escríbenos y con gusto te orientamos según disponibilidad.</p>
               <WhatsAppButton label="Hacer otra pregunta" />
             </div>
@@ -654,7 +688,7 @@ export default function Home() {
           <div className="container contact-layout">
             <div className="contact-heading">
               <p className="section-kicker">Horario y contacto</p>
-              <h2>Estamos para cuidar a tu mascota</h2>
+              <h2>Horario y contacto de Veterinaria Animal House</h2>
               <p>Antes de acudir, confirma disponibilidad por WhatsApp, especialmente si se trata de una urgencia o de un animal exótico.</p>
             </div>
             <div className="hours-card">
@@ -689,7 +723,7 @@ export default function Home() {
               <div className="location-card">
                 <span className="location-icon"><Icon name="map-pin" size={28} /></span>
                 <p className="section-kicker">Nuestra ubicación</p>
-                <h2 id="ubicacion-title">Visítanos en {siteContent.location.city}</h2>
+                <h2 id="ubicacion-title">Veterinaria Animal House en {siteContent.location.city}</h2>
                 <p>{siteContent.location.address}</p>
                 <a className="button button-primary" href={siteContent.location.googleMapsUrl} target="_blank" rel="noopener noreferrer">
                   <Icon name="map-pin" size={19} /> Abrir en Google Maps <Icon name="arrow" size={18} />
@@ -698,7 +732,7 @@ export default function Home() {
               <div className="map-frame">
                 <iframe
                   src={siteContent.location.mapEmbedUrl}
-                  title="Mapa de Veterinaria Animal House en Ciudad Apodaca"
+                  title={`Mapa de Veterinaria Animal House en ${siteContent.location.city}`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -723,8 +757,8 @@ export default function Home() {
           <div className="cta-shape cta-shape-two" aria-hidden="true" />
           <div className="container final-cta-inner">
             <p>Tu mascota merece atención cercana</p>
-            <h2>Cuéntanos cómo podemos ayudarte</h2>
-            <span>Consulta servicios, disponibilidad y atención para especies exóticas directamente por WhatsApp.</span>
+            <h2>¿Buscas atención veterinaria en Apodaca?</h2>
+            <span>Consulta servicios, disponibilidad y atención para perros, gatos y especies exóticas directamente por WhatsApp.</span>
             <WhatsAppButton variant="light" />
           </div>
         </section>
@@ -746,7 +780,7 @@ export default function Home() {
           <div className="footer-links"><h2>Navegación</h2>{siteContent.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</div>
           <div className="footer-links"><h2>Contacto</h2><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{siteContent.whatsapp.display}</a><a href={siteContent.social.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok {siteContent.social.tiktokHandle}</a><a href={siteContent.social.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a><a href={siteContent.location.googleMapsUrl} target="_blank" rel="noopener noreferrer">{siteContent.location.city}</a><span>Atención todos los días</span></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Veterinaria Animal House.</span><span>El bienestar de tu mascota, cerca de ti.</span></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Veterinaria Animal House.</span><span>Atención veterinaria en Apodaca, Nuevo León.</span></div>
       </footer>
 
       <a className="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Enviar WhatsApp a Veterinaria Animal House">
