@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteContent } from "../src/data/site-content";
 
-const SEO_TITLE = "Veterinaria en Apodaca, Nuevo León | Animal House";
+const SEO_TITLE = "Veterinaria 24 horas en Apodaca, Nuevo León | Animal House";
 
 const SEO_DESCRIPTION =
-  "Veterinaria en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.";
+  "Veterinaria 24 horas en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteContent.seo.siteUrl),

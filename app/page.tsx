@@ -350,6 +350,12 @@ const localBusinessJsonLd = {
       }
     : undefined,
   hasMap: siteContent.location.googleMapsUrl || undefined,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "00:00",
+    closes: "23:59",
+  },
   areaServed: {
     "@type": "City",
     name: "Apodaca",
@@ -419,7 +425,7 @@ export default function Home() {
                 {siteContent.eyebrow}
               </div>
               <h1>
-                Veterinaria en Apodaca para <span>perros, gatos y animales exóticos</span>
+                Veterinaria 24 horas en Apodaca para <span>perros, gatos y animales exóticos</span>
               </h1>
               <p className="hero-lead hero-description">
                 Atención veterinaria en Apodaca, Nuevo León. {siteContent.hero.subtitle} {siteContent.hero.supportingText}
@@ -455,7 +461,7 @@ export default function Home() {
                 </div>
                 <div className="open-badge">
                   <span className="status-dot" />
-                  Abierto todos los días
+                  Trabajamos las 24 horas
                 </div>
               </div>
             </div>
@@ -610,7 +616,7 @@ export default function Home() {
               <p>Te orientamos para que conozcas las opciones disponibles para tu mascota, sin promesas irreales ni información confusa.</p>
               <div className="care-stats">
                 <div><strong>8</strong><span>años de experiencia</span></div>
-                <div><strong>7/7</strong><span>atención todos los días</span></div>
+                <div><strong>24/7</strong><span>atención las 24 horas</span></div>
               </div>
             </aside>
           </div>
@@ -689,7 +695,7 @@ export default function Home() {
             <div className="contact-heading">
               <p className="section-kicker">Horario y contacto</p>
               <h2>Horario y contacto de Veterinaria Animal House</h2>
-              <p>Antes de acudir, confirma disponibilidad por WhatsApp, especialmente si se trata de una urgencia o de un animal exótico.</p>
+              <p>Estamos abiertos las 24 horas. Antes de acudir, escríbenos por WhatsApp, especialmente si se trata de una urgencia o de un animal exótico.</p>
             </div>
             <div className="hours-card">
               <div className="card-title"><span><Icon name="clock" size={23} /></span><h3>Horario de atención</h3></div>
@@ -698,7 +704,7 @@ export default function Home() {
                   <div key={item.days}><strong>{item.days}</strong><span>{item.time}</span></div>
                 ))}
               </div>
-              <p>No ofrecemos atención médica continua las 24 horas. Confirma disponibilidad antes de acudir.</p>
+              <p>Atendemos las 24 horas, todos los días. En urgencias, escríbenos por WhatsApp para orientarte y confirmar disponibilidad.</p>
             </div>
             <div className="contact-card">
               <div className="card-title"><span><Icon name="whatsapp" size={23} /></span><h3>Contacto directo</h3></div>
@@ -778,7 +784,7 @@ export default function Home() {
             <p>{siteContent.description}</p>
           </div>
           <div className="footer-links"><h2>Navegación</h2>{siteContent.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</div>
-          <div className="footer-links"><h2>Contacto</h2><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{siteContent.whatsapp.display}</a><a href={siteContent.social.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok {siteContent.social.tiktokHandle}</a><a href={siteContent.social.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a><a href={siteContent.location.googleMapsUrl} target="_blank" rel="noopener noreferrer">{siteContent.location.city}</a><span>Atención todos los días</span></div>
+          <div className="footer-links"><h2>Contacto</h2><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{siteContent.whatsapp.display}</a><a href={siteContent.social.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok {siteContent.social.tiktokHandle}</a><a href={siteContent.social.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a><a href={siteContent.location.googleMapsUrl} target="_blank" rel="noopener noreferrer">{siteContent.location.city}</a><span>Atención las 24 horas</span></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Veterinaria Animal House.</span><span>Atención veterinaria en Apodaca, Nuevo León.</span></div>
       </footer>

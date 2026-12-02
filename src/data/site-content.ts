@@ -143,18 +143,12 @@ export const galleryImages: GalleryImage[] = [
     title: "Estudios veterinarios",
     description: "Equipo disponible para obtener información útil durante el diagnóstico.",
   },
-  {
-    src: "/images/gallery/horario-domingos.jpg",
-    alt: "Anuncio del horario de atención de Veterinaria Animal House los domingos",
-    title: "También abrimos los domingos",
-    description: "Atención los domingos de 12:00 p. m. a 8:00 p. m.",
-  },
 ];
 
 export const siteContent = {
   name: "Veterinaria Animal House",
   shortName: "Animal House",
-  eyebrow: "Veterinaria · Estética · Farmacia",
+  eyebrow: "Veterinaria 24 horas · Estética · Farmacia",
   description:
     "Atención veterinaria cercana para perros, gatos y animales exóticos, con consulta, cirugía, diagnóstico, hospitalización y estética en un mismo lugar.",
   experienceYears: 8,
@@ -179,13 +173,13 @@ export const siteContent = {
     subtitle:
       "Consulta, cirugía, diagnóstico y atención para perros, gatos y animales exóticos en un mismo lugar.",
     supportingText:
-      "Más de 8 años brindando atención cercana, seguimiento personalizado y servicios veterinarios completos.",
+      "Trabajamos las 24 horas, los 7 días de la semana. Más de 8 años brindando atención cercana, seguimiento personalizado y servicios veterinarios completos.",
   },
   quickFacts: [
     { value: "8 años", label: "de experiencia", icon: "heart" },
     { value: "Exóticos", label: "atención especializada", icon: "feather" },
     { value: "Diagnóstico", label: "rayos X y ultrasonido", icon: "scan" },
-    { value: "Todos los días", label: "horarios amplios", icon: "calendar" },
+    { value: "24 horas", label: "atención todos los días", icon: "clock" },
   ],
   featuredServices: [
     {
@@ -251,18 +245,22 @@ export const siteContent = {
     "Equipo de diagnóstico",
     "Instalaciones adecuadas",
     "Precios justos",
-    "Atención todos los días",
+    "Atención las 24 horas, todos los días",
   ],
   emergency: {
     title: "¿Tienes una urgencia?",
-    text: "Comunícate con nosotros antes de acudir para confirmar disponibilidad.",
-    note: "La recepción de mensajes está disponible las 24 horas; la atención y respuesta dependen de disponibilidad.",
+    text: "Trabajamos las 24 horas. Escríbenos por WhatsApp para orientarte y confirmar disponibilidad antes de venir.",
+    note: "Atención las 24 horas, los 7 días de la semana.",
   },
   hours: [
-    { days: "Lunes a sábado", time: "9:00 a. m. – 10:30 p. m." },
-    { days: "Domingo", time: "12:00 p. m. – 8:00 p. m." },
+    { days: "Lunes a domingo", time: "Trabajamos las 24 horas" },
   ],
   faq: [
+    {
+      question: "¿Tienen servicio las 24 horas?",
+      answer:
+        "Sí, trabajamos las 24 horas, todos los días del año. Para urgencias te recomendamos escribirnos por WhatsApp para orientarte y confirmar disponibilidad.",
+    },
     {
       question: "¿Cuánto cuesta la consulta?",
       answer:
@@ -271,7 +269,7 @@ export const siteContent = {
     {
       question: "¿Atienden urgencias?",
       answer:
-        "Sí, atendemos urgencias según disponibilidad. Te recomendamos comunicarte antes de acudir.",
+        "Sí, atendemos urgencias las 24 horas. Te recomendamos comunicarte por WhatsApp antes de acudir para orientarte.",
     },
     {
       question: "¿Necesito agendar una cita?",
@@ -291,7 +289,7 @@ export const siteContent = {
     },
     {
       question: "¿Abren los domingos?",
-      answer: "Sí. Los domingos atendemos de 12:00 p. m. a 8:00 p. m.",
+      answer: "Sí. Abrimos todos los días, incluyendo domingos, las 24 horas.",
     },
     {
       question: "¿Tienen productos para pulgas y garrapatas?",
@@ -318,10 +316,10 @@ export const siteContent = {
     hero: "/images/hero-veterinario-iguanas.jpg",
   },
   seo: {
-  title: "Veterinaria en Apodaca, Nuevo León | Animal House",
+  title: "Veterinaria 24 horas en Apodaca, Nuevo León | Animal House",
 
   description:
-    "Veterinaria en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.",
+    "Veterinaria 24 horas en Apodaca, Nuevo León. Consulta, cirugías, rayos X, ultrasonido, laboratorio, estética y atención para perros, gatos y animales exóticos.",
 
   siteUrl: "https://animalhousevet.org",
 },
